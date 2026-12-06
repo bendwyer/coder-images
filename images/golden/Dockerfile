@@ -19,7 +19,7 @@ ARG AGE_VERSION=1.4.0
 # renovate: datasource=custom.onepassword-cli depName=op
 ARG OP_VERSION=2.43.0
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=2026.12.3
+ARG MISE_VERSION=2026.12.4
 
 USER root
 
