@@ -4,7 +4,7 @@
 
 # Pinned by digest so a base publish reaches this image through a
 # Renovate bump, not by whichever base happened to be current at build time.
-FROM ghcr.io/bendwyer/coder-images/base:2026.12.7@sha256:65654a016a4de23945cc998fbb23f699ed6ae9b69e7fca5cf85462d15196f62b
+FROM ghcr.io/bendwyer/coder-images/base:2026.12.15@sha256:937fa329061b323b5b7a3e727c25c00075315a7d7024b898099bd67703949a86
 
 ARG TARGETARCH
 
@@ -19,7 +19,7 @@ ARG AGE_VERSION=1.4.0
 # renovate: datasource=custom.onepassword-cli depName=op
 ARG OP_VERSION=2.43.0
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=2026.12.8
+ARG MISE_VERSION=2026.12.9
 
 USER root
 
