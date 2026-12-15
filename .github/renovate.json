@@ -28,13 +28,13 @@
       "registryUrlTemplate": "https://downloads.claude.ai/claude-code/apt/latest?suite=latest&components=main&binaryArch=amd64"
     },
     {
-      "description": "Track the CLI tool versions pinned as ARGs in the workspace images.",
+      "description": "Track every version pinned as an ARG under a renovate comment; deb pins name their repo in registryUrl.",
       "customType": "regex",
       "managerFilePatterns": [
         "/images/[^/]+/Dockerfile$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG \\w+_VERSION=(?<currentValue>\\S+)"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\s+ARG \\w+_VERSION=(?<currentValue>\\S+)"
       ]
     }
   ],
