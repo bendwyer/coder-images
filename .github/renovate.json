@@ -85,6 +85,16 @@
       "automerge": true
     },
     {
+      "description": "kustomize shares its repo with its libraries, so its release tags carry a kustomize/ prefix.",
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "kubernetes-sigs/kustomize"
+      ],
+      "extractVersion": "^kustomize/v(?<version>.+)$"
+    },
+    {
       "description": "The page lists every platform, so take the version from the linux zip only.",
       "matchDatasources": [
         "custom.onepassword-cli"
