@@ -148,7 +148,7 @@ RUN echo 'CLAUDE_DESKTOP_ADD_REPO="false"' > /etc/default/claude-desktop \
 # Last of the apt layers because it moves most often. A system path, so the
 # home-volume mount cannot shadow it.
 # renovate: datasource=deb depName=claude-code registryUrl=https://downloads.claude.ai/claude-code/apt/latest?suite=latest&components=main&binaryArch=amd64
-ARG CLAUDE_CODE_VERSION=2.1.347-1
+ARG CLAUDE_CODE_VERSION=2.1.348-1
 RUN curl -fsSL https://downloads.claude.ai/keys/claude-code.asc -o /etc/apt/keyrings/claude-code.asc \
   && echo "deb [signed-by=/etc/apt/keyrings/claude-code.asc] https://downloads.claude.ai/claude-code/apt/latest latest main" \
        > /etc/apt/sources.list.d/claude-code.list \
