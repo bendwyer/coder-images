@@ -3,7 +3,9 @@
   "extends": [
     "config:recommended"
   ],
-  "dependencyDashboard": false,
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "prHourlyLimit": 0,
   "labels": [
     "dependencies"
@@ -40,20 +42,6 @@
   ],
   "packageRules": [
     {
-      "description": "Automerge minor+patch for the Claude Code CLI.",
-      "matchDatasources": [
-        "deb"
-      ],
-      "matchPackageNames": [
-        "claude-code"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "automerge": true
-    },
-    {
       "description": "Order CalVer YYYY.M.D tags for the base pin in derived images.",
       "matchDatasources": [
         "docker"
@@ -61,8 +49,7 @@
       "matchPackageNames": [
         "ghcr.io/bendwyer/coder-images/base"
       ],
-      "versioning": "semver-coerced",
-      "automerge": true
+      "versioning": "semver-coerced"
     },
     {
       "description": "One group for everything the golden image pins (tools, Claude Code and the base digest), so the updates one run finds rebuild it once rather than once per dependency. No schedule, matching the Flux repos: updates land on the next run.",
@@ -72,16 +59,47 @@
       "groupName": "golden image"
     },
     {
-      "description": "Automerge patch+minor for >=1.x image tools.",
-      "matchDatasources": [
-        "github-releases",
-        "custom.onepassword-cli"
+      "description": "One PR per image for the minor, patch and digest updates a run finds, so the image rebuilds once. Majors and 0.x tools stay out, in PRs of their own, so one bad release cannot hold up the rest.",
+      "matchFileNames": [
+        "images/base/Dockerfile"
       ],
-      "matchCurrentVersion": "/^v?[1-9]/",
       "matchUpdateTypes": [
         "minor",
+        "patch",
+        "digest"
+      ],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "groupName": "base image"
+    },
+    {
+      "description": "As for base.",
+      "matchFileNames": [
+        "images/workspace/Dockerfile"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "groupName": "workspace image"
+    },
+    {
+      "description": "Automerge all but majors and 0.x minors. The required check runs each image's smoke test on amd64 and arm64, so a release that breaks a tool never merges.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "automerge": true
+    },
+    {
+      "description": "0.x tools can break in a minor, so only their patches automerge.",
+      "matchUpdateTypes": [
         "patch"
       ],
+      "matchCurrentVersion": "/^v?0\\./",
       "automerge": true
     },
     {
