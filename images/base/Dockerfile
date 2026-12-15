@@ -24,7 +24,9 @@ RUN base="https://github.com/cli/cli/releases/download/v${GH_VERSION}"; \
   curl -fsSL "${base}/gh_${GH_VERSION}_checksums.txt" | grep " ${file}\$" | sha256sum -c -; \
   install -d /opt/tools/gh/bin; \
   tar -xzf "${file}" --strip-components=2 -C /opt/tools/gh/bin "gh_${GH_VERSION}_linux_${TARGETARCH}/bin/gh"; \
-  /opt/tools/gh/bin/gh --version
+  /opt/tools/gh/bin/gh --version; \
+  install -d /opt/tools/gh/share/bash-completion/completions; \
+  /opt/tools/gh/bin/gh completion -s bash > /opt/tools/gh/share/bash-completion/completions/gh
 
 FROM fetch AS op
 ARG TARGETARCH
@@ -40,7 +42,9 @@ RUN export GNUPGHOME="$(mktemp -d)"; \
   unzip -q "op_linux_${TARGETARCH}_v${OP_VERSION}.zip" op op.sig; \
   gpg --batch --verify op.sig op; \
   install -D -m 0755 op /opt/tools/op/bin/op; \
-  /opt/tools/op/bin/op --version
+  /opt/tools/op/bin/op --version; \
+  install -d /opt/tools/op/share/bash-completion/completions; \
+  /opt/tools/op/bin/op completion bash > /opt/tools/op/share/bash-completion/completions/op
 
 FROM ${DEBIAN_IMAGE}
 
@@ -58,6 +62,7 @@ SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
     bash \
+    bash-completion \
     bind9-dnsutils \
     ca-certificates \
     curl \
@@ -102,6 +107,8 @@ RUN groupadd --gid ${USER_GID} ${USERNAME} \
 # Coder terminals are login shells with a fresh environment, so ENV never
 # reaches them; profile.d is the hook they honour. Every /opt/tools/<name>/bin
 # is picked up here, so an image built on this one adds tools without touching PATH.
+# bash-completion looks beside each bin directory on PATH, so a tool's
+# completions ship in its own layer, in /opt/tools/<name>/share/bash-completion/completions.
 COPY --chmod=0644 <<'EOF' /etc/profile.d/opt-tools.sh
 for d in /opt/tools/*/bin; do
   [ -d "$d" ] || continue
