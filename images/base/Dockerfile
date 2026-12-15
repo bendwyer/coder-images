@@ -138,7 +138,7 @@ RUN curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings
   && rm -rf /var/lib/apt/lists/*
 
 # renovate: datasource=deb depName=claude-desktop registryUrl=https://downloads.claude.ai/claude-desktop/apt/stable?suite=stable&components=main&binaryArch=amd64
-ARG CLAUDE_DESKTOP_VERSION=19.9903.1
+ARG CLAUDE_DESKTOP_VERSION=19.28495.1
 ARG CLAUDE_DESKTOP_SIGNER_FINGERPRINT=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
 # The repo is registered here, so the package must not register a second one.
 RUN echo 'CLAUDE_DESKTOP_ADD_REPO="false"' > /etc/default/claude-desktop \
