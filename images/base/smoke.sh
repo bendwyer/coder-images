@@ -13,6 +13,7 @@ docker buildx version
 docker compose version
 dpkg-query -W claude-desktop
 command -v claude-desktop
+bash -n "$(command -v claude-desktop-session)"
 tmux -V
 vim --version | head -n 1
 dig -v
