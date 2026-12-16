@@ -9,7 +9,7 @@ FROM ghcr.io/bendwyer/coder-images/base:2026.12.16@sha256:33387a4d8c97ce750edb76
 ARG TARGETARCH
 
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=2.107.0
+ARG GH_VERSION=2.108.0
 # renovate: datasource=github-releases depName=mikefarah/yq
 ARG YQ_VERSION=4.55.1
 # renovate: datasource=github-releases depName=getsops/sops
