@@ -10,7 +10,7 @@ ARG DEBIAN_IMAGE=debian:13-slim
 # renovate: datasource=docker depName=golang
 ARG GO_VERSION=1.27.5
 # renovate: datasource=docker depName=ghcr.io/astral-sh/uv
-ARG UV_VERSION=0.13.16
+ARG UV_VERSION=0.13.17
 
 FROM golang:${GO_VERSION}-trixie AS golang
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
