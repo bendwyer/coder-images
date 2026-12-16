@@ -167,5 +167,41 @@ RUN curl -fsSL https://downloads.claude.ai/keys/claude-code.asc -o /etc/apt/keyr
 COPY --link --from=gh /opt/tools/gh /opt/tools/gh
 COPY --link --from=op /opt/tools/op /opt/tools/op
 
+# Starts Claude Desktop on an X server another container runs, then returns,
+# leaving Desktop running. Shared by every way the image is run, so the
+# start-up order lives in one place.
+# - The login keyring is unlocked from a password file. Without one,
+#   gnome-keyring opens a creation prompt that renders blank and hangs
+#   Desktop behind it.
+# - Desktop reads Xft.dpi only at launch, so it is set before Desktop starts.
+# - Closing Desktop's window quits it, so a loop brings it back.
+COPY --chmod=0755 <<'EOF' /usr/local/bin/claude-desktop-session
+#!/bin/bash
+set -euo pipefail
+: "${DISPLAY:?}" "${XAUTHORITY:?}" "${XDG_RUNTIME_DIR:?}" "${DBUS_SESSION_BUS_ADDRESS:?}"
+password_file="${KEYRING_PASSWORD_FILE:-/etc/gnome-keyring/password}"
+log="${XDG_STATE_HOME:-${HOME}/.local/state}/claude-desktop/session.log"
+mkdir -p "$(dirname "${log}")"
+
+sudo install -d -m 0700 -o "$(id -u)" -g "$(id -g)" "${XDG_RUNTIME_DIR}"
+[[ -S "${XDG_RUNTIME_DIR}/bus" ]] \
+  || dbus-daemon --session --address="${DBUS_SESSION_BUS_ADDRESS}" --fork
+
+gnome-keyring-daemon --daemonize --login < "${password_file}" > /dev/null
+gnome-keyring-daemon --start --components=secrets > /dev/null
+
+n="${DISPLAY#*:}"
+n="${n%%.*}"
+for _ in $(seq 120); do
+  [[ -S "/tmp/.X11-unix/X${n}" && -s "${XAUTHORITY}" ]] && break
+  sleep 1
+done
+[[ -S "/tmp/.X11-unix/X${n}" ]] || { echo "no X server on ${DISPLAY}" >&2; exit 1; }
+xprop -root -f RESOURCE_MANAGER 8s -set RESOURCE_MANAGER "$(printf 'Xft.dpi:\t%s\n' "${DESKTOP_DPI:-192}")"
+
+pgrep -u "$(id -u)" -x claude-desktop > /dev/null && exit 0
+nohup setsid bash -c 'while :; do claude-desktop; sleep 2; done' >> "${log}" 2>&1 < /dev/null &
+EOF
+
 USER ${USERNAME}
 WORKDIR /home/${USERNAME}
