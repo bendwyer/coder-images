@@ -309,7 +309,7 @@ RUN pyenv ansible \
 
 # Pinned by digest so a base publish reaches this image through a Renovate
 # bump, not by whichever base happened to be current at build time.
-FROM ghcr.io/bendwyer/coder-images/base:2026.12.16@sha256:d41a73853c62ef3482f6f1f7d672f2ba1a66b9a760ed9a1fb66fc32c9a23ab8e
+FROM ghcr.io/bendwyer/coder-images/base:2026.12.16@sha256:507ab89735920820e1b00b2eba842ddda604692e1444da9bc2557776058f8b04
 
 # Node links libatomic, which slim Debian leaves out.
 USER root
