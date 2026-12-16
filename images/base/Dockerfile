@@ -17,7 +17,7 @@ WORKDIR /tmp/fetch
 FROM fetch AS gh
 ARG TARGETARCH
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=2.107.0
+ARG GH_VERSION=2.108.0
 RUN base="https://github.com/cli/cli/releases/download/v${GH_VERSION}"; \
   file="gh_${GH_VERSION}_linux_${TARGETARCH}.tar.gz"; \
   curl -fsSLO "${base}/${file}"; \
