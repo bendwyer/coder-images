@@ -4,12 +4,12 @@
 
 # Pinned by digest so a base publish reaches this image through a
 # Renovate bump, not by whichever base happened to be current at build time.
-FROM ghcr.io/bendwyer/coder-images/base:2026.12.15@sha256:c9548e3101fe0abd86f85c87d67a509aa744db267c78b6ac94bc8d5234ce4d32
+FROM ghcr.io/bendwyer/coder-images/base:2026.12.16@sha256:d41a73853c62ef3482f6f1f7d672f2ba1a66b9a760ed9a1fb66fc32c9a23ab8e
 
 ARG TARGETARCH
 
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=2.107.0
+ARG GH_VERSION=2.108.0
 # renovate: datasource=github-releases depName=mikefarah/yq
 ARG YQ_VERSION=4.55.1
 # renovate: datasource=github-releases depName=getsops/sops

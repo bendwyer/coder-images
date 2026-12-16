@@ -10,7 +10,7 @@ ARG DEBIAN_IMAGE=debian:13-slim
 # renovate: datasource=docker depName=golang
 ARG GO_VERSION=1.27.5
 # renovate: datasource=docker depName=ghcr.io/astral-sh/uv
-ARG UV_VERSION=0.13.16
+ARG UV_VERSION=0.13.17
 
 FROM golang:${GO_VERSION}-trixie AS golang
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
@@ -309,7 +309,7 @@ RUN pyenv ansible \
 
 # Pinned by digest so a base publish reaches this image through a Renovate
 # bump, not by whichever base happened to be current at build time.
-FROM ghcr.io/bendwyer/coder-images/base:2026.12.15@sha256:c9548e3101fe0abd86f85c87d67a509aa744db267c78b6ac94bc8d5234ce4d32
+FROM ghcr.io/bendwyer/coder-images/base:2026.12.16@sha256:d41a73853c62ef3482f6f1f7d672f2ba1a66b9a760ed9a1fb66fc32c9a23ab8e
 
 # Node links libatomic, which slim Debian leaves out.
 USER root
