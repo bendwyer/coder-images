@@ -261,7 +261,7 @@ RUN pyenv cfn-lint \
 FROM fetch AS node
 ARG TARGETARCH
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION=26.15.0
+ARG NODE_VERSION=26.15.1
 # renovate: datasource=npm depName=corepack
 ARG COREPACK_VERSION=0.37.0
 # Node stopped bundling corepack in 25, so it is installed beside npm.
