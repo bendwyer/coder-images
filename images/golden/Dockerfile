@@ -17,7 +17,7 @@ ARG SOPS_VERSION=3.13.3
 # renovate: datasource=github-releases depName=FiloSottile/age
 ARG AGE_VERSION=1.4.0
 # renovate: datasource=custom.onepassword-cli depName=op
-ARG OP_VERSION=2.43.0
+ARG OP_VERSION=2.44.0
 # renovate: datasource=github-releases depName=jdx/mise
 ARG MISE_VERSION=2026.12.11
 
