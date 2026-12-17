@@ -4,7 +4,7 @@
 
 # Pinned by digest so a base publish reaches this image through a
 # Renovate bump, not by whichever base happened to be current at build time.
-FROM ghcr.io/bendwyer/coder-images/base:2026.12.17@sha256:405af6eaa1d5274efc5fd285a513e5f2581a4420acb86f7d391aaf46123e4547
+FROM ghcr.io/bendwyer/coder-images/base:2026.12.17@sha256:4e83616a1f5ff42ba66e1224af3e7ba7dd722379de0b48a651d19b6da23f28b8
 
 ARG TARGETARCH
 
