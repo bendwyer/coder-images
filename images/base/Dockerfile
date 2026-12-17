@@ -31,7 +31,7 @@ RUN base="https://github.com/cli/cli/releases/download/v${GH_VERSION}"; \
 FROM fetch AS op
 ARG TARGETARCH
 # renovate: datasource=custom.onepassword-cli depName=op
-ARG OP_VERSION=2.43.0
+ARG OP_VERSION=2.44.0
 # 1Password publishes no checksums; each zip carries a detached signature by
 # this key instead. The fingerprint is from their install docs.
 ARG OP_SIGNER_FINGERPRINT=3FEF9748469ADBE15DA7CA80AC2D62742012EA22
