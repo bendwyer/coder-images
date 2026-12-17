@@ -251,7 +251,7 @@ RUN base="https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}"; \
 # Its own environment: ansible-lint and cfn-lint conflict on jsonschema.
 FROM pybuild AS cfn-lint
 # renovate: datasource=pypi depName=cfn-lint
-ARG CFN_LINT_VERSION=1.63.0
+ARG CFN_LINT_VERSION=1.64.0
 RUN pyenv cfn-lint \
   && uv pip install --python /opt/tools/cfn-lint/venv "cfn-lint==${CFN_LINT_VERSION}" \
   && pyexpose cfn-lint cfn-lint
@@ -309,7 +309,7 @@ RUN pyenv ansible \
 
 # Pinned by digest so a base publish reaches this image through a Renovate
 # bump, not by whichever base happened to be current at build time.
-FROM ghcr.io/bendwyer/coder-images/base:2026.12.17@sha256:405af6eaa1d5274efc5fd285a513e5f2581a4420acb86f7d391aaf46123e4547
+FROM ghcr.io/bendwyer/coder-images/base:2026.12.17@sha256:6db5ed667d28ec508e8c862f9209f488e4660689196ac72398461a83a29e1755
 
 # Node links libatomic, which slim Debian leaves out.
 USER root
