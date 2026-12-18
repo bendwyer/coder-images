@@ -185,7 +185,7 @@ RUN base="https://github.com/kubernetes-sigs/kustomize/releases/download/kustomi
 # Matches the cluster's Talos version, so Renovate leaves it alone.
 FROM fetch AS talosctl
 ARG TARGETARCH
-ARG TALOSCTL_VERSION=1.14.1
+ARG TALOSCTL_VERSION=1.14.8
 RUN base="https://github.com/siderolabs/talos/releases/download/v${TALOSCTL_VERSION}"; \
   file="talosctl-linux-${TARGETARCH}"; \
   curl -fsSLO "${base}/${file}"; \
