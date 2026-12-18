@@ -17,19 +17,6 @@
   },
   "customManagers": [
     {
-      "description": "Track the Claude Code CLI version pinned in the golden image.",
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/images/golden/Dockerfile$/"
-      ],
-      "matchStrings": [
-        "ARG CLAUDE_CODE_VERSION=(?<currentValue>\\S+)"
-      ],
-      "depNameTemplate": "claude-code",
-      "datasourceTemplate": "deb",
-      "registryUrlTemplate": "https://downloads.claude.ai/claude-code/apt/latest?suite=latest&components=main&binaryArch=amd64"
-    },
-    {
       "description": "Track every version pinned as an ARG under a renovate comment; deb pins name their repo in registryUrl.",
       "customType": "regex",
       "managerFilePatterns": [
@@ -50,13 +37,6 @@
         "ghcr.io/bendwyer/coder-images/base"
       ],
       "versioning": "semver-coerced"
-    },
-    {
-      "description": "One group for everything the golden image pins (tools, Claude Code and the base digest), so the updates one run finds rebuild it once rather than once per dependency. No schedule, matching the Flux repos: updates land on the next run.",
-      "matchFileNames": [
-        "images/golden/Dockerfile"
-      ],
-      "groupName": "golden image"
     },
     {
       "description": "One PR per image for the minor, patch and digest updates a run finds, so the image rebuilds once. Majors and 0.x tools stay out, in PRs of their own, so one bad release cannot hold up the rest.",
