@@ -61,6 +61,7 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends \
     bash \
     bash-completion \
+    bc \
     bind9-dnsutils \
     ca-certificates \
     curl \
@@ -71,6 +72,7 @@ RUN apt-get update \
     less \
     locales \
     openssh-client \
+    procps \
     sudo \
     tmux \
     unzip \
