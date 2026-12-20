@@ -14,6 +14,9 @@ tmux -V
 vim --version | head -n 1
 dig -v
 ping -V
+free --version
+ps --version
+echo '2+2' | bc
 
 # Completions are found beside each tool's bin directory, as an interactive shell would.
 # shellcheck source=/dev/null
