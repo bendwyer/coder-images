@@ -7,6 +7,7 @@ set -euxo pipefail
 git --version
 gh --version
 op --version
+claude --version
 docker --version
 docker buildx version
 docker compose version

@@ -1,9 +1,8 @@
 # syntax=docker/dockerfile:1
 
 # base: what every Coder Kubernetes workspace needs, whatever it works on:
-# a non-root `coder` user, git, gh, op and the Docker CLI. Claude Desktop
-# installs its own Claude Code when it connects over SSH. Project tooling
-# belongs in workspace, not here.
+# a non-root `coder` user, git, Claude Code, gh, op and the Docker CLI. Project
+# tooling belongs in workspace, not here.
 
 ARG DEBIAN_IMAGE=debian:13-slim
 
@@ -123,6 +122,18 @@ RUN curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings
     "docker-ce-cli=${DOCKER_CLI_VERSION}" \
     "docker-buildx-plugin=${DOCKER_BUILDX_VERSION}" \
     "docker-compose-plugin=${DOCKER_COMPOSE_VERSION}" \
+  && rm -rf /var/lib/apt/lists/*
+
+# Claude Code, latest apt channel (stable lags too far for current models).
+# Last of the apt layers because it moves most often. A system path, so the
+# home-volume mount cannot shadow it.
+# renovate: datasource=deb depName=claude-code registryUrl=https://downloads.claude.ai/claude-code/apt/latest?suite=latest&components=main&binaryArch=amd64
+ARG CLAUDE_CODE_VERSION=2.1.353-1
+RUN curl -fsSL https://downloads.claude.ai/keys/claude-code.asc -o /etc/apt/keyrings/claude-code.asc \
+  && echo "deb [signed-by=/etc/apt/keyrings/claude-code.asc] https://downloads.claude.ai/claude-code/apt/latest latest main" \
+       > /etc/apt/sources.list.d/claude-code.list \
+  && apt-get update \
+  && apt-get install -y --no-install-recommends "claude-code=${CLAUDE_CODE_VERSION}" \
   && rm -rf /var/lib/apt/lists/*
 
 # One layer per tool, independent of every layer before it, so a bump pulls only its own.
