@@ -219,7 +219,7 @@ RUN base="https://github.com/google/go-jsonnet/releases/download/v${JSONNET_VERS
 
 FROM gobuild AS jb
 # renovate: datasource=github-releases depName=jsonnet-bundler/jsonnet-bundler
-ARG JB_VERSION=0.6.0
+ARG JB_VERSION=0.6.1
 RUN GOBIN=/opt/tools/jb/bin go install -ldflags "-X main.Version=v${JB_VERSION}" \
     "github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb@v${JB_VERSION}" \
   && install -d /opt/tools/jb/share/bash-completion/completions \
