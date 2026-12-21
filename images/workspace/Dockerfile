@@ -197,7 +197,7 @@ RUN base="https://github.com/siderolabs/talos/releases/download/v${TALOSCTL_VERS
 # Matches the Omni backend's version, so Renovate leaves it alone.
 FROM fetch AS omnictl
 ARG TARGETARCH
-ARG OMNICTL_VERSION=1.14.2
+ARG OMNICTL_VERSION=1.15.1
 RUN base="https://github.com/siderolabs/omni/releases/download/v${OMNICTL_VERSION}"; \
   file="omnictl-linux-${TARGETARCH}"; \
   curl -fsSLO "${base}/${file}"; \
