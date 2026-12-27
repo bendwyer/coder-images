@@ -278,6 +278,22 @@ RUN case "${TARGETARCH}" in amd64) arch=x64 ;; *) arch="${TARGETARCH}" ;; esac; 
   install -d /opt/tools/node/share/bash-completion/completions; \
   npm completion > /opt/tools/node/share/bash-completion/completions/npm
 
+# --- Python ------------------------------------------------------------------
+
+# General-purpose Python for scripts. uv finds it through python3 on PATH, so
+# it needs no UV_* settings, which login shells would drop.
+FROM pybuild AS python
+RUN UV_PYTHON_INSTALL_DIR=/opt/tools/python/python uv python install --no-bin --compile-bytecode "${PYTHON_VERSION}" \
+  && install -d /opt/tools/python/bin \
+  && ln -s "$(UV_PYTHON_INSTALL_DIR=/opt/tools/python/python uv python find --no-project "${PYTHON_VERSION}")" /opt/tools/python/bin/python3 \
+  && /opt/tools/python/bin/python3 --version
+
+FROM pybuild AS uv-tool
+COPY --from=uv /uv /uvx /opt/tools/uv/bin/
+RUN install -d /opt/tools/uv/share/bash-completion/completions \
+  && /opt/tools/uv/bin/uv generate-shell-completion bash > /opt/tools/uv/share/bash-completion/completions/uv \
+  && /opt/tools/uv/bin/uvx --generate-shell-completion bash > /opt/tools/uv/share/bash-completion/completions/uvx
+
 # --- Ansible -----------------------------------------------------------------
 
 # One environment for Ansible and its linter, so the linter sees the same collections.
@@ -336,4 +352,6 @@ COPY --link --from=specify /opt/tools/specify /opt/tools/specify
 COPY --link --from=terraform /opt/tools/terraform /opt/tools/terraform
 COPY --link --from=cfn-lint /opt/tools/cfn-lint /opt/tools/cfn-lint
 COPY --link --from=node /opt/tools/node /opt/tools/node
+COPY --link --from=uv-tool /opt/tools/uv /opt/tools/uv
+COPY --link --from=python /opt/tools/python /opt/tools/python
 COPY --link --from=ansible /opt/tools/ansible /opt/tools/ansible

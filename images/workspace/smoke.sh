@@ -25,11 +25,15 @@ cfn-lint --version
 node --version
 npm --version
 corepack --version
+uv --version
+uvx --version
 ansible --version
 ansible-lint --version
 
-# The Python environments' own interpreters stay off PATH.
-if command -v python3; then exit 1; fi
+# python3 is the general-purpose one, not a tool environment's own, and uv uses it without a download.
+[[ "$(command -v python3)" == /opt/tools/python/bin/python3 ]]
+python3 -c 'import json, sys; print(sys.version); assert sys.prefix.startswith("/opt/tools/python/")'
+[[ "$(uv run --no-project --no-python-downloads python -c 'import sys; print(sys.base_prefix)')" == /opt/tools/python/* ]]
 
 # Short functional runs: the Python tools import what they need, and the rest do real work.
 cd "$(mktemp -d)"
@@ -67,7 +71,7 @@ kubectl create configmap smoke --from-literal=a=b --dry-run=client -o yaml \
 # Completions are found beside each tool's bin directory, as an interactive shell would.
 # shellcheck source=/dev/null
 source /usr/share/bash-completion/bash_completion
-for cmd in kubectl helm yq sops flux flux-operator kustomize talosctl omnictl jb terraform npm; do
+for cmd in kubectl helm yq sops flux flux-operator kustomize talosctl omnictl jb terraform npm uv uvx; do
   _comp_load "${cmd}"
   complete -p "${cmd}"
 done
