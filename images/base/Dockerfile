@@ -22,11 +22,25 @@ RUN base="https://github.com/cli/cli/releases/download/v${GH_VERSION}"; \
   file="gh_${GH_VERSION}_linux_${TARGETARCH}.tar.gz"; \
   curl -fsSLO "${base}/${file}"; \
   curl -fsSL "${base}/gh_${GH_VERSION}_checksums.txt" | grep " ${file}\$" | sha256sum -c -; \
-  install -d /opt/tools/gh/bin; \
-  tar -xzf "${file}" --strip-components=2 -C /opt/tools/gh/bin "gh_${GH_VERSION}_linux_${TARGETARCH}/bin/gh"; \
-  /opt/tools/gh/bin/gh --version; \
+  install -d /opt/tools/gh/libexec; \
+  tar -xzf "${file}" --strip-components=2 -C /opt/tools/gh/libexec "gh_${GH_VERSION}_linux_${TARGETARCH}/bin/gh"; \
+  /opt/tools/gh/libexec/gh --version; \
   install -d /opt/tools/gh/share/bash-completion/completions; \
-  /opt/tools/gh/bin/gh completion -s bash > /opt/tools/gh/share/bash-completion/completions/gh
+  /opt/tools/gh/libexec/gh completion -s bash > /opt/tools/gh/share/bash-completion/completions/gh
+COPY --chmod=0755 <<'EOF' /opt/tools/gh/bin/gh
+#!/bin/sh
+# Runs the real gh with the GitHub token of the Coder user, fetched on each
+# call and never saved. Outside a workspace, gh uses its own login.
+if [ -z "$GH_TOKEN" ]; then
+  # On failure coder prints a sign-in link on stdout instead of a token.
+  if out=$(coder external-auth access-token github 2>/dev/null); then
+    export GH_TOKEN="$out"
+  elif [ -n "$out" ]; then
+    echo "gh: no GitHub token from Coder. Sign in at $out" >&2
+  fi
+fi
+exec /opt/tools/gh/libexec/gh "$@"
+EOF
 
 FROM fetch AS op
 ARG TARGETARCH
