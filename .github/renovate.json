@@ -29,12 +29,13 @@
   ],
   "packageRules": [
     {
-      "description": "Order CalVer YYYY.M.D tags for the base pin in derived images.",
+      "description": "Order CalVer YYYY.M.D tags for the pins on our own images.",
       "matchDatasources": [
         "docker"
       ],
       "matchPackageNames": [
-        "ghcr.io/bendwyer/coder-images/base"
+        "ghcr.io/bendwyer/coder-images/base",
+        "ghcr.io/bendwyer/coder-images/workspace"
       ],
       "versioning": "semver-coerced"
     },
@@ -63,6 +64,19 @@
       ],
       "matchCurrentVersion": "!/^v?0\\./",
       "groupName": "workspace image"
+    },
+    {
+      "description": "As for base.",
+      "matchFileNames": [
+        "images/admin/Dockerfile"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "groupName": "admin image"
     },
     {
       "description": "Automerge all but majors and 0.x minors. The required check runs each image's smoke test on amd64 and arm64, so a release that breaks a tool never merges.",
