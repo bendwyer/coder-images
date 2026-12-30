@@ -12,5 +12,6 @@ COPY --link --from=workspace /opt/tools/kubelogin /opt/tools/kubelogin
 COPY --link --from=workspace /opt/tools/talosctl /opt/tools/talosctl
 COPY --link --from=workspace /opt/tools/omnictl /opt/tools/omnictl
 COPY --link --from=workspace /opt/tools/flux /opt/tools/flux
+COPY --link --from=workspace /opt/tools/sops /opt/tools/sops
 COPY --link --from=workspace /opt/tools/yq /opt/tools/yq
 COPY --link --from=workspace /opt/tools/python /opt/tools/python
