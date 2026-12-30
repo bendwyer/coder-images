@@ -136,7 +136,7 @@ RUN base="https://github.com/fluxcd/flux2/releases/download/v${FLUX_VERSION}"; \
 FROM fetch AS flux-operator
 ARG TARGETARCH
 # renovate: datasource=github-releases depName=controlplaneio-fluxcd/flux-operator
-ARG FLUX_OPERATOR_VERSION=0.65.0
+ARG FLUX_OPERATOR_VERSION=0.66.0
 RUN base="https://github.com/controlplaneio-fluxcd/flux-operator/releases/download/v${FLUX_OPERATOR_VERSION}"; \
   file="flux-operator_${FLUX_OPERATOR_VERSION}_linux_${TARGETARCH}.tar.gz"; \
   curl -fsSLO "${base}/${file}"; \
